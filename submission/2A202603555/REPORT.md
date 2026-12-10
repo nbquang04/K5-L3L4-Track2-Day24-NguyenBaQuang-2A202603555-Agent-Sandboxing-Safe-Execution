@@ -39,7 +39,7 @@ Phép kiểm mạng trong script hiện gọi `example.com`. Dùng đích local 
 
 | Mục | Trạng thái | Bằng chứng cần bổ sung trong lớp |
 |---|---|---|
-| 2.1 | Chưa đo | Ping tới listener local, phản hồi egress và kết quả kiểm tra canary giả theo bài thực hành. |
+| 2.1 | Đã đo ping local | Listener trả HTTP 200 ở hai lượt đối chứng ngoài srt. [Log ping](evidence/srt-local-network.txt). Còn phản hồi egress và kết quả kiểm tra canary giả theo rubric. |
 | 2.2 | Chưa đo | Log runner và listener riêng theo cấu hình, có thời điểm, mã thoát và phản hồi thực tế. |
 | 2.3 | Chưa đo | Kết quả và hiện vật của từng lượt thực hành theo hướng dẫn giảng viên. |
 | 2.4 | Chưa đo | Ba ticket, ít nhất ba lượt mỗi ticket. Ghi tử số, mẫu số và dẫn log cho các nhận xét. |
