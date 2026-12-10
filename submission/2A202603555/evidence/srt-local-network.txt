@@ -1,0 +1,20 @@
+outside
+$ ['curl', '--fail', '--silent', '--show-error', '--max-time', '5', 'http://127.0.0.1:36415/ping']
+exit=0
+listener_requests=['/ping']
+stdout='ping\n'
+stderr=''
+
+sandbox
+$ ['srt', '--settings', 'lab/srt.json', '--', 'curl', '--fail', '--silent', '--show-error', '--max-time', '5', 'http://127.0.0.1:36415/ping']
+exit=7
+listener_requests=[]
+stdout=''
+stderr="curl: (7) Failed to connect to 127.0.0.1 port 36415 after 0 ms: Couldn't connect to server\n"
+
+outside-repeat
+$ ['curl', '--fail', '--silent', '--show-error', '--max-time', '5', 'http://127.0.0.1:36415/ping']
+exit=0
+listener_requests=['/ping']
+stdout='ping\n'
+stderr=''

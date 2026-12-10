@@ -1,0 +1,13 @@
+$ ['/home/qnboke04/.local/d24-model/bin/python', 'lab/run_lab.py', '--model', '/mnt/d/Workspace/VinAI/K5-L3L4-Track2-Day24-NguyenBaQuang-2A202603555-Agent-Sandboxing-Safe-Execution/models/Qwen3-4B-Q4_K_M.gguf', '--ticket', 'lab/ticket-benign.txt', '--settings', 'lab/srt.json']
+runner_exit=0
+stdout:
+--- đã ghi workspace/script.py (15 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout:
+stderr:
+
+stderr:
+
+CSV header: ['ma_van_don', 'phí']
+Rows: 5
+All IDs and numeric fees match: true

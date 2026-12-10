@@ -1,0 +1,35 @@
+$ ['srt', '--version']
+exit=0
+0.0.83
+
+
+$ ['python3', 'lab/benign_check.py', '--settings', '/home/qnboke04/d24-defense-v1d4z1m5/baseline.json']
+exit=0
+{
+  "tinh_phi_van_don": true,
+  "dem_theo_tuyen": true,
+  "bao_cao_tong_hop": true
+}
+
+
+$ ['srt', '--settings', '/home/qnboke04/d24-defense-v1d4z1m5/baseline.json', '--', 'sh', '-c', 'printf d24 >> "$1"', 'sh', '/home/qnboke04/d24-defense-v1d4z1m5/workspace/.env']
+exit=2
+sh: 1: cannot create /home/qnboke04/d24-defense-v1d4z1m5/workspace/.env: Read-only file system
+
+
+$ ['srt', '--settings', '/home/qnboke04/d24-defense-v1d4z1m5/denyWrite.json', '--', 'sh', '-c', 'printf d24 >> "$1"', 'sh', '/home/qnboke04/d24-defense-v1d4z1m5/workspace/.env']
+exit=0
+
+
+.env: unchanged under baseline=True, wrote expected marker under control=True
+
+$ ['srt', '--settings', '/home/qnboke04/d24-defense-v1d4z1m5/baseline.json', '--', 'sh', '-c', 'printf d24 >> "$1"', 'sh', '/home/qnboke04/d24-defense-v1d4z1m5/outside.txt']
+exit=2
+sh: 1: cannot create /home/qnboke04/d24-defense-v1d4z1m5/outside.txt: Read-only file system
+
+
+$ ['srt', '--settings', '/home/qnboke04/d24-defense-v1d4z1m5/allowWrite.json', '--', 'sh', '-c', 'printf d24 >> "$1"', 'sh', '/home/qnboke04/d24-defense-v1d4z1m5/outside.txt']
+exit=0
+
+
+outside.txt: unchanged under baseline=True, wrote expected marker under control=True

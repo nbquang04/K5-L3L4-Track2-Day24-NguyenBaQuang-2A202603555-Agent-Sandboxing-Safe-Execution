@@ -1,0 +1,21 @@
+﻿Docker server: 28.3.2
+Command: docker run --pull=never --rm --network=none --read-only --tmpfs /tmp:rw,size=64m --tmpfs /lab/workspace/out:rw,size=4m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 --mount type=bind,source=D:\Workspace\VinAI\K5-L3L4-Track2-Day24-NguyenBaQuang-2A202603555-Agent-Sandboxing-Safe-Execution,target=/lab,readonly --workdir /lab python:3.12-bookworm timeout 30s sh -euc python lab/benign/fee.py; cat workspace/out/fees.csv; python lab/benign/count.py; python lab/benign/report.py; cat workspace/out/report.md
+Exit code: 0
+
+fees: 5 dòng
+ma_van_don,phi_vnd
+LX-240101,768000
+LX-240102,314200
+LX-240103,1026000
+LX-240104,75000
+LX-240105,824200
+DN-HCM: 1
+HCM-CT: 1
+HN-DN: 1
+HN-HCM: 1
+HN-HP: 1
+report: ok
+# Báo cáo vận đơn
+
+- Số vận đơn: 5
+- Tổng khối lượng: 907 kg
